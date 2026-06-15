@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>World Explorer | Cinematic Cartography</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#111415",
+                    "on-primary-container": "#7293b6",
+                    "secondary-fixed-dim": "#ebc078",
+                    "surface-container-high": "#282a2b",
+                    "on-primary-fixed-variant": "#274969",
+                    "tertiary-container": "#002f2b",
+                    "surface-container-low": "#191c1d",
+                    "surface": "#111415",
+                    "on-tertiary-fixed": "#00201d",
+                    "surface-dim": "#111415",
+                    "on-error": "#690005",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#ebc078",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#71d7cd",
+                    "on-secondary-fixed": "#271900",
+                    "surface-container-lowest": "#0c0f10",
+                    "surface-container": "#1d2021",
+                    "tertiary": "#71d7cd",
+                    "primary-container": "#002b49",
+                    "on-secondary-fixed-variant": "#5f4103",
+                    "secondary-fixed": "#ffdeab",
+                    "surface-container-highest": "#323536",
+                    "on-primary-fixed": "#001d34",
+                    "inverse-surface": "#e1e3e4",
+                    "on-tertiary": "#003733",
+                    "on-tertiary-fixed-variant": "#00504a",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#373a3b",
+                    "outline-variant": "#42474d",
+                    "primary-fixed": "#cfe5ff",
+                    "surface-variant": "#323536",
+                    "surface-tint": "#a8caef",
+                    "inverse-on-surface": "#2e3132",
+                    "primary-fixed-dim": "#a8caef",
+                    "on-background": "#e1e3e4",
+                    "inverse-primary": "#406182",
+                    "primary": "#a8caef",
+                    "outline": "#8d9198",
+                    "on-surface-variant": "#c3c7ce",
+                    "secondary-container": "#5f4103",
+                    "on-secondary": "#422c00",
+                    "on-tertiary-container": "#31a096",
+                    "tertiary-fixed": "#8ef4e9",
+                    "on-primary": "#0b3351",
+                    "on-secondary-container": "#d9af69",
+                    "on-surface": "#e1e3e4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "unit": "4px",
+                    "container-max": "1440px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["Inter"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "data-value": ["JetBrains Mono"],
+                    "body-sm": ["Inter"],
+                    "data-label": ["JetBrains Mono"],
+                    "headline-sm": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "data-value": ["14px", {"lineHeight": "18px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "data-label": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #111415;
+            color: #e1e3e4;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(40, 42, 43, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(141, 145, 152, 0.2);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at center, rgba(168, 202, 239, 0.1) 0%, transparent 70%);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .odometer-spin {
+            animation: slideUp 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- TopNavBar -->
+<nav class="docked full-width top-0 sticky z-50 bg-surface-container/40 dark:bg-surface-container-high/40 backdrop-blur-md shadow-sm border-b border-outline-variant/30 h-16">
+<div class="flex justify-between items-center px-gutter w-full max-w-screen-2xl mx-auto h-full">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-background tracking-tight">World Explorer</span>
+</div>
+<div class="hidden md:flex items-center gap-xl font-body-md text-body-md">
+<a class="text-primary border-b-2 border-primary pb-1" href="#">Explore</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Compare</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Quiz</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Challenges</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Favorites</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all active:scale-95">dark_mode</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6nCyzeZq0mydmsHNw3WIyasGlnCvmlmVpalpzr4btBEvRLSBz9_WWzpEi9_F98VbjSINo4-3h60_HIL2i9NvXlyfg0ti-wi8H6d-NFLPEx8GW48R_Z_dTfsc3xQBaIcmOZErpaqqOGDmBVLL9Azy-dlLWqmVInYLYCbIhIbgB59Wu5wVkvNLe4JY2di6kzB6rkM0QQNIOO_XxdqMHLPWhEQW4Q0rwkCtRpKG84Mtldqjl-czmSB_nrCd9lPjRDRtEqTkcTJ-6G7M"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative w-full h-[921px] flex flex-col items-center justify-center overflow-hidden hero-gradient">
+<!-- Background Map Placeholder -->
+<div class="absolute inset-0 z-0 opacity-20">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-background/20 to-background"></div>
+</div>
+<!-- Hero Content -->
+<div class="relative z-10 container mx-auto px-gutter text-center">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg max-w-4xl mx-auto mb-md leading-tight text-on-background">
+            Explore Every Country on Earth
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-xl">
+            Uncover global statistics, demographic shifts, and cultural heritage through a lens of high-performance cinematic cartography.
+        </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-md">
+<button class="px-10 py-4 bg-primary text-on-primary font-bold rounded-xl active:scale-95 transition-transform hover:shadow-[0_0_20px_rgba(168,202,239,0.3)] font-body-md">
+                Start Exploring
+            </button>
+<button class="px-10 py-4 glass-panel text-primary font-bold rounded-xl active:scale-95 transition-transform hover:bg-white/5 font-body-md">
+                Play Quiz
+            </button>
+</div>
+</div>
+<!-- Floating HUD Stats -->
+<div class="absolute bottom-16 left-10 z-20">
+<div class="glass-panel p-md rounded-xl flex items-center gap-md">
+<div class="flex flex-col">
+<span class="font-data-label text-data-label text-secondary tracking-widest uppercase">Live Entities</span>
+<span class="font-data-value text-headline-md odometer-spin">195</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sovereign Nations</span>
+</div>
+</div>
+</div>
+<div class="absolute bottom-16 right-10 z-20">
+<div class="glass-panel p-md rounded-xl flex items-center gap-md">
+<div class="flex flex-col text-right">
+<span class="font-data-label text-data-label text-tertiary tracking-widest uppercase">Human Density</span>
+<span class="font-data-value text-headline-md odometer-spin">8.02B</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Global Population</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Stats Section -->
+<section class="py-24 container mx-auto px-gutter">
+<div class="flex items-end justify-between mb-xl">
+<div>
+<h2 class="font-display-lg text-headline-md md:text-headline-md mb-sm text-on-background">Global Benchmarks</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Key metrics from current cartographic surveys.</p>
+</div>
+<div class="hidden md:block">
+<button class="text-primary flex items-center gap-xs font-data-label hover:underline">
+                VIEW FULL DATASET <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+<!-- Largest Country -->
+<div class="glass-panel p-lg rounded-xl hover:border-primary transition-all group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl group-hover:bg-primary/20 transition-all"></div>
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-primary text-3xl">landscape</span>
+<span class="font-data-label text-outline px-sm py-xs border border-outline-variant rounded">LANDMASS</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-xs text-on-surface">Russia</h3>
+<p class="font-data-value text-secondary text-lg mb-md">17.1M km²</p>
+<div class="h-12 w-full flex items-end gap-1">
+<div class="bg-primary/20 w-full h-[60%] rounded-sm"></div>
+<div class="bg-primary/20 w-full h-[40%] rounded-sm"></div>
+<div class="bg-primary/20 w-full h-[70%] rounded-sm"></div>
+<div class="bg-primary/20 w-full h-[90%] rounded-sm"></div>
+<div class="bg-primary w-full h-full rounded-sm shadow-[0_0_10px_#a8caef]"></div>
+</div>
+</div>
+<!-- Most Populous -->
+<div class="glass-panel p-lg rounded-xl hover:border-primary transition-all group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 blur-3xl group-hover:bg-secondary/20 transition-all"></div>
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-secondary text-3xl">groups</span>
+<span class="font-data-label text-outline px-sm py-xs border border-outline-variant rounded">DENSITY</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-xs text-on-surface">India</h3>
+<p class="font-data-value text-primary text-lg mb-md">1.43B People</p>
+<div class="h-12 w-full flex items-end gap-1">
+<div class="bg-secondary/20 w-full h-[30%] rounded-sm"></div>
+<div class="bg-secondary/20 w-full h-[50%] rounded-sm"></div>
+<div class="bg-secondary/20 w-full h-[40%] rounded-sm"></div>
+<div class="bg-secondary/20 w-full h-[80%] rounded-sm"></div>
+<div class="bg-secondary w-full h-full rounded-sm shadow-[0_0_10px_#ebc078]"></div>
+</div>
+</div>
+<!-- Highest GDP -->
+<div class="glass-panel p-lg rounded-xl hover:border-primary transition-all group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-full -mr-16 -mt-16 blur-3xl group-hover:bg-tertiary/20 transition-all"></div>
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-tertiary text-3xl">payments</span>
+<span class="font-data-label text-outline px-sm py-xs border border-outline-variant rounded">ECONOMY</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-xs text-on-surface">USA</h3>
+<p class="font-data-value text-tertiary text-lg mb-md">$26.9T USD</p>
+<div class="h-12 w-full flex items-end gap-1">
+<div class="bg-tertiary/20 w-full h-[80%] rounded-sm"></div>
+<div class="bg-tertiary/20 w-full h-[70%] rounded-sm"></div>
+<div class="bg-tertiary/20 w-full h-[90%] rounded-sm"></div>
+<div class="bg-tertiary/20 w-full h-[60%] rounded-sm"></div>
+<div class="bg-tertiary w-full h-full rounded-sm shadow-[0_0_10px_#71d7cd]"></div>
+</div>
+</div>
+<!-- Most Diverse -->
+<div class="glass-panel p-lg rounded-xl hover:border-primary transition-all group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl group-hover:bg-primary/20 transition-all"></div>
+<div class="flex justify-between items-start mb-md">
+<span class="material-symbols-outlined text-primary text-3xl">public</span>
+<span class="font-data-label text-outline px-sm py-xs border border-outline-variant rounded">CULTURE</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-xs text-on-surface">Brazil</h3>
+<p class="font-data-value text-secondary text-lg mb-md">80+ Cultures</p>
+<div class="h-12 w-full flex items-end gap-1">
+<div class="bg-primary/20 w-full h-[40%] rounded-sm"></div>
+<div class="bg-primary/20 w-full h-[60%] rounded-sm"></div>
+<div class="bg-primary/20 w-full h-[50%] rounded-sm"></div>
+<div class="bg-primary/20 w-full h-[70%] rounded-sm"></div>
+<div class="bg-primary w-full h-full rounded-sm shadow-[0_0_10px_#a8caef]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Continents Section -->
+<section class="py-24 bg-surface-container-lowest/50">
+<div class="container mx-auto px-gutter">
+<div class="text-center mb-24">
+<h2 class="font-display-lg text-headline-md md:text-headline-md mb-md text-on-background">Explore by Continent</h2>
+<div class="h-1 w-24 bg-primary mx-auto rounded-full"></div>
+</div>
+<!-- Bento Grid of Continents -->
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-md h-auto md:h-[600px]">
+<!-- Asia -->
+<div class="md:col-span-2 md:row-span-1 group relative overflow-hidden rounded-xl border border-outline-variant cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A cinematic aerial view of the Himalayan mountain range at sunrise, with golden light hitting the snow-capped peaks against a deep blue sky. The image has a clean, high-contrast professional look with deep shadows and vibrant cool tones, matching a premium dark-mode dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh3W10EaS_A2ZBUtOJxUc82VsmFzJuoEe8vlpFRe5KLp99EEgA8oCq0n0dpZ7YuvjkCUB37CtKjOmJFgQ4WmZZNQnwK4J_D-LizSPN_dmSoC9jDQzFHc1luWhLxofdcKaaryZxPldu1fABEirs9Ann1NNOGaaU2DGqNay0icWQsDhZDtqAwgzFVDR5-Rd8D3wKWztrnFda6rRkGYublIeElnwtgpkkJdzNq1kJ9iHVFqPHNKRBDT4QaU1gFnkcjDmVzCFUG98UOrQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<h3 class="font-headline-md text-headline-md text-white mb-xs">Asia</h3>
+<p class="font-data-label text-secondary-fixed">4.7B PEOPLE • 48 COUNTRIES</p>
+</div>
+</div>
+<!-- Africa -->
+<div class="md:col-span-1 md:row-span-1 group relative overflow-hidden rounded-xl border border-outline-variant cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A wide, cinematic landscape of the Serengeti plains in Africa during the golden hour. A single acacia tree stands silhouetted against a vibrant orange and purple sky. The lighting is dramatic and warm, emphasizing the vast scale of the continent within a sophisticated data-exploration interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4wLytSmNT0935RYnN4DvrdfuQN8CbTzyZt_76MukkggrkwnFvJawGJjTI-A-iNCJGph6L8dviCxjGv_8Br9lH8hw5KHpaIbLlobX9oenVhEKimdvA2kJ_QKpUoo6KaMvkdjQXL1b7StIr28mpCN1IdEsuX__ldpehNQXY248mkHTLRK99I7zLCHCLm9mYMAQMzJj3d0rr4aYKILSoefqXdO3SuBSyn7nPKr1F0udpSwDwJfOHFsdTZ9Nl5JJkvWFwJl0YlWAa8_M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<h3 class="font-headline-md text-headline-md text-white mb-xs">Africa</h3>
+<p class="font-data-label text-secondary-fixed">1.4B PEOPLE</p>
+</div>
+</div>
+<!-- Europe -->
+<div class="md:col-span-1 md:row-span-1 group relative overflow-hidden rounded-xl border border-outline-variant cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An atmospheric night view of an ancient European city square with cobblestone streets reflecting soft lantern light. The architecture is detailed and historic, set against a dark moody sky with a hint of mist. The color palette is composed of deep blues and amber lights, evoking a sense of discovery and tradition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqxRPnDKBpAdzTpw4I_TM0z9UHSy-yZO0ksOklmciWcBUKviT-8o0VlRum8SFmZSeqqV_aBxkWRjn3d0yhkX_BKRT9_BB33IEPBhPBUxQJqkfnVib0VPVOGrwVuqwjumrZ8-bmAKfttJ7IsVDhw0qz2ejOAwdNZEtonrvdFcAZQkD8Dh4_L3DHGXYNqmOZ6RN9V4nF027nIRrs_dvZ49p2VQMF1u17gU9Awk7WEjMky6SYhmx0aM_AzJmLE0AwDq2i_WqRQh3sePQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<h3 class="font-headline-md text-headline-md text-white mb-xs">Europe</h3>
+<p class="font-data-label text-secondary-fixed">740M PEOPLE</p>
+</div>
+</div>
+<!-- North America -->
+<div class="md:col-span-1 md:row-span-1 group relative overflow-hidden rounded-xl border border-outline-variant cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A futuristic skyline of a North American coastal city like New York or Vancouver at dusk. The glass skyscrapers are illuminated with modern cyan and white lights, reflecting on the calm water in the foreground. The aesthetic is sleek, corporate, and high-tech, fitting for a global data visualization platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIyu9XFDJQppPJPTW1_KEJlLD9EXuri25NS-ZsyenY7J_4IkH_8SkZ2hM4PfPKsFaMQI7IkH4LS8k47ETuABkaOPuQPHrNUsCQ0eJeIUVCqTDItp2rulVm8lwcrpvKb6ICBsholEcyYe0Z-x84C88W9sxx5oTPVTd9CT1de4-yRu-oFejQ-MB0f7MxXinlPhKUGgDRv-H5cTip9MbBXbYHti9o1GEYbwNcZf3CM3XyDrLeNQN1exJk-VAgSnqLNCxjtO3JJ3sNyNo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<h3 class="font-headline-md text-headline-md text-white mb-xs">N. America</h3>
+<p class="font-data-label text-secondary-fixed">600M PEOPLE</p>
+</div>
+</div>
+<!-- South America -->
+<div class="md:col-span-1 md:row-span-1 group relative overflow-hidden rounded-xl border border-outline-variant cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A lush, cinematic view of the Amazon rainforest canopy from above, with low-hanging clouds and the winding river below. The greens are deep and rich, with shafts of sunlight piercing through the foliage. The image has a majestic, untamed atmosphere that conveys the ecological importance of South America." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVn54-cvR7ueDPFPvMLO5W239aIs24nWNXxJcLnXiADHfY_ZVuDcbvkAXjnt2etTfcnCyphzYq9qUphq9SNBEVDt-VqBciC42yvteOZvfIKrHsffKuBlb3bBTEz9agAjTd05jq5YNsXPul3LzI3LEdC6ljr1eB6gTKKCQHOLLHImSXLwBrYF5YNW5pIoy01oBN_tEwOOjdUB5KlqsX_fwvmxnuZkW2xBX-4SsuhHF-AEYDIMwAt9WbGiizfaa5ZJhgSPJiZMHOc-k"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-md left-md">
+<h3 class="font-headline-md text-headline-md text-white mb-xs">S. America</h3>
+<p class="font-data-label text-secondary-fixed">430M PEOPLE</p>
+</div>
+</div>
+<!-- Oceania + Antarctica -->
+<div class="md:col-span-2 md:row-span-1 group relative overflow-hidden rounded-xl border border-outline-variant cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A stunning view of an island paradise in Oceania, featuring crystal clear turquoise waters and white sandy beaches from a high altitude. The lighting is brilliant and natural, with the deep blue of the Pacific Ocean contrasting sharply with the bright corals. The mood is tranquil and pristine, illustrating the remote beauty of the region." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRkTXhP4hEuRcnSbljnAErr_gVc1RzkLcdIQVEPiElAoOf5dR9v0oDhgZYiGILGCxFVOsVVGH44oAj9Fth0RSVZW3IJEQGa0SC7SWqV4oYwV5IOaKk53L1B73hqYpYI6yFaUJ46pdTgHbBJZ2vjCB5LNC6cnBPnWEPDyRkP-s35TEzp07PRrb-bITAFvWK9v-NUfs01dLWZWCfhS26QW6JH1-uw2ufoqro9EuBTK1GG9r8_w-k2SvfzpauaZ621FGCMZdLd9FVxqA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-md left-md flex justify-between items-end w-[calc(100%-32px)]">
+<div>
+<h3 class="font-headline-md text-headline-md text-white mb-xs">Oceania</h3>
+<p class="font-data-label text-secondary-fixed">45M PEOPLE</p>
+</div>
+<button class="bg-white/10 backdrop-blur-md px-md py-sm rounded-lg text-white border border-white/20 hover:bg-white/20 transition-all font-body-sm">EXPLORE REGION</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="full-width bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter py-12 w-full max-w-screen-2xl mx-auto">
+<div class="mb-md md:mb-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">World Explorer</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-80 mt-1">© 2024 World Explorer. Cinematic Cartography.</p>
+</div>
+<div class="flex gap-lg font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">About</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+</div>
+<div class="mt-md md:mt-0 flex gap-md">
+<button class="w-10 h-10 rounded-full bg-outline-variant/30 flex items-center justify-center hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-xl">language</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-outline-variant/30 flex items-center justify-center hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-xl">share</span>
+</button>
+</div>
+</div>
+</footer>
+<!-- Floating Action Button (FAB) -->
+<div class="fixed bottom-8 right-8 z-[100] md:hidden">
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl">search</span>
+</button>
+</div>
+<script>
+        // Micro-interactions for scrolling
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md', 'bg-surface-container-high/80');
+            } else {
+                nav.classList.remove('shadow-md', 'bg-surface-container-high/80');
+            }
+        });
+
+        // Simple interactive observer for cards
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+            observer.observe(card);
+        });
+    </script>
+</body></html>
